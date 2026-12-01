@@ -1,0 +1,30 @@
+# Build web images from the client's own photos (IG, local.ch, old site).
+from PIL import Image, ImageOps
+import os
+S=os.path.dirname(os.path.abspath(__file__)); O=os.path.join(S,'..','assets','img')
+def save(im,name,widths=(800,1600)):
+    im=im.convert('RGB')
+    for w in widths:
+        c=im.copy()
+        if c.width>w: c=c.resize((w,round(c.height*w/c.width)),Image.LANCZOS)
+        c.save(f'{O}/{name}-{w}.webp','WEBP',quality=80,method=6)
+    print(name,im.size)
+def op(p): return ImageOps.exif_transpose(Image.open(os.path.join(S,p)))
+ba=op('ig/CBwHA0RhUzv.jpg')
+save(ba.crop((72,72,1368,713)),'hongrie-avant',(800,1296))
+save(ba.crop((72,727,1368,1368)),'hongrie-apres',(800,1296))
+ch=op('ig/CBvvZaUhZ5v.jpg'); save(ch.crop((0,749,1440,1440)),'chene-lausanne',(800,1440))
+save(op('ig/B_7L6zTAlhw_1.jpg'),'terrasse-apres',(800,1023))
+save(op('ig/B_7L6zTAlhw_3.jpg'),'terrasse-avant',(800,1440))
+save(op('ig/B_7L6zTAlhw_2.jpg'),'terrasse-chantier',(800,960))
+save(op('ig/CABeCZ3AIki.jpg'),'batons-rompus',(768,))
+save(op('ig/CABflMNAKNa.jpg'),'panneaux-vitrifies',(768,))
+save(op('ig/CAn0bf_nFJG.jpg'),'sisal-escalier',(768,))
+save(op('local/PHOTO-2024-03-07-15-03-39.jpg'),'chene-sejour')
+save(op('local/PHOTO-2024-03-27-19-58-32.jpg'),'vinyle-gris')
+save(op('local/PHOTO-2024-10-08-19-19-32.jpg'),'stratifie-baie')
+save(op('local/PHOTO-2025-01-23-19-12-13.jpg'),'escalier-chene')
+save(op('local/PHOTO-2025-02-10-10-09-57.jpg'),'pose-en-cours',(800,900))
+save(op('old/2-1920w.jpg'),'versailles',(900,1400,1920))
+save(op('old/1-2880w.jpg'),'chene-appartement',(800,1600,1920))
+save(op('old/3-2880w.jpg'),'vehicules',(800,1400))
